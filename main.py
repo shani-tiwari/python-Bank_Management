@@ -17,7 +17,8 @@ class Bank:
     except Exception as err:
         print(f"an exception occured as {err}")
     
-    @classmethod
+    #  private methods
+    @classmethod      # decorator
     def __update(cls):
         with open(cls.database,'w') as fs:
             fs.write(json.dumps(Bank.data))
@@ -30,7 +31,6 @@ class Bank:
         id = alpha + num + spchar
         random.shuffle(id)
         return "".join(id)
-
 
 
     def Createaccount(self):
@@ -54,6 +54,7 @@ class Bank:
 
             Bank.__update()
         
+
     def depositmoney(self):
         accnumber = input("please tell your account number ")
         pin = int(input("please tell your pin aswell "))
@@ -104,7 +105,6 @@ class Bank:
         print("your information are \n\n\n")
         for i in userdata[0]:
             print(f"{i} : {userdata[0][i]}")
-
 
 
     def updatedetails(self):
