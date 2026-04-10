@@ -59,9 +59,9 @@ class Bank:
         accnumber = input("please tell your account number ")
         pin = int(input("please tell your pin aswell "))
 
-        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+        userdata = [i  for i in Bank.data if i['accountNo.'] == accnumber  and  i['pin'] == pin] # list comprehension
 
-        if userdata == False:
+        if userdata == False  or  len(userdata) == 0 :
             print("soory no data found")
         
         else:
@@ -71,7 +71,7 @@ class Bank:
 
             else:
                 userdata[0]['balance'] += amount
-                Bank.__update()
+                Bank.__update() 
                 print("Amount deposited successfully ")
     
 
@@ -109,16 +109,21 @@ class Bank:
 
     def updatedetails(self):
         accnumber = input("please tell your account number ")
-        pin = int(input("please tell your pin aswell "))
+        pin       = int(input("please tell your pin aswell "))
 
-        userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i['pin'] == pin]
+        userdata = [
+            i 
+            for i in Bank.data 
+            if i['accountNo.'] == accnumber 
+            and
+            i['pin'] == pin
+        ]
 
-        if userdata == False:
+        if userdata == False :
             print("no such user found ")
         
-        else:
+        else :
             print("you cannot change the age, account number, balance")
-
             print("Fill the details for change or leave it empty if no change")
 
             newdata = {
@@ -127,27 +132,29 @@ class Bank:
                 "pin": input("enter new Pin or press enter to skip: ")
             }
 
+            # if any info is empty then it will take the old info
             if newdata["name"] == "":
                 newdata["name"] = userdata[0]['name']
             if newdata["email"] == "":
                 newdata["email"] = userdata[0]['email']
             if newdata["pin"] == "":
                 newdata["pin"] = userdata[0]['pin']
-            
-            newdata['age'] = userdata[0]['age']
 
-            newdata['accountNo.'] = userdata[0]['accountNo.']
-            newdata['balance'] = userdata[0]['balance']
+            # non changable data
+            newdata['age']          = userdata[0]['age']
+            newdata['accountNo.']   = userdata[0]['accountNo.']
+            newdata['balance']      = userdata[0]['balance']
             
+            # pin input is string - change to int
             if type(newdata['pin']) == str:
                 newdata['pin'] = int(newdata['pin'])
             
-
+            # update the data
             for i in newdata:
                  if newdata[i] == userdata[0][i]:
-                     continue
+                     continue  # skip if the data is same
                  else:
-                     userdata[0][i] = newdata[i]
+                     userdata[0][i] = newdata[i]  # update the data
 
             Bank.__update()
             print("details updated successfully")

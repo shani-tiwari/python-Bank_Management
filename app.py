@@ -6,7 +6,7 @@ st.title("🏦 Welcome to Streamlit Bank")
 
 menu = st.sidebar.selectbox("Choose Action", ["Create Account", "Deposit", "Withdraw", "Show Details", "Update Info", "Delete Account"])
 
-if menu == "Create Account":
+if menu == "Create Account": 
     st.subheader("Create New Account")
     name = st.text_input("Your Name")
     age = st.number_input("Your Age", min_value=0, step=1)
